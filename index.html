@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Tahayna — software engineer</title>
+<meta name="description" content="Software engineer working hybrid and remote between Ramallah and Amman. I work on identity, permissions and banking data with Java, Spring Boot and Angular.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23111'/><text x='12' y='44' font-family='monospace' font-size='34' fill='%237ee787'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d; --panel:#131313; --panel2:#181818; --line:#262626;
+  --text:#d6d6d6; --bright:#f2f2f2; --dim:#8a8a8a; --faint:#5c5c5c;
+  --green:#7ee787; --amber:#e3b341;
+  --side:248px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:#070707;color:var(--text);font:15.5px/1.7 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--green);color:#000}
+
+/* window */
+.win{max-width:1240px;margin:0 auto;min-height:100vh;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.chrome{position:sticky;top:0;z-index:20;height:40px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#2e2e2e;display:block}
+.chrome .path{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome .path b{color:var(--text);font-weight:500}
+.chrome .cv{color:var(--bright);text-decoration:none;border:1px solid var(--line);padding:2px 10px;border-radius:4px}
+.chrome .cv:hover{border-color:var(--green);color:var(--green)}
+
+.body{display:flex;flex:1}
+/* sidebar */
+.side{width:var(--side);flex-shrink:0;border-right:1px solid var(--line);background:var(--panel)}
+.side .in{position:sticky;top:40px;padding:18px 0 24px;max-height:calc(100vh - 40px);overflow:auto}
+.side h6{font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:0 18px 8px}
+.tree a{display:flex;gap:8px;align-items:center;padding:4px 18px;text-decoration:none;color:var(--dim);font-size:14.5px;border-left:2px solid transparent}
+.tree a:hover{color:var(--bright);background:#1b1b1b}
+.tree a.on{color:var(--bright);background:#1d1d1d;border-left-color:var(--green)}
+.tree a .ic{color:var(--faint);width:14px;text-align:center}
+.tree a.dir .ic{color:var(--amber)}
+.tree a.sub{padding-left:40px;font-size:14px}
+.side .reach{margin:22px 18px 0;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px}
+.side .reach a{display:block;color:var(--text);text-decoration:none;padding:3px 0}
+.side .reach a:hover{color:var(--green)}
+.side .reach a span{color:var(--faint)}
+
+/* main */
+main{flex:1;min-width:0;padding:0 0 40px}
+.file{border-bottom:1px solid var(--line);padding:0 44px 56px}
+.tab{display:flex;align-items:center;gap:10px;margin:0 -44px 34px;padding:0 44px;height:40px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px;color:var(--dim)}
+.tab b{color:var(--bright);font-weight:500;border-bottom:2px solid var(--amber);padding:10px 0 9px}
+.tab .meta{margin-left:auto;color:var(--faint)}
+h2{font-size:22px;font-weight:700;color:var(--bright);margin-bottom:6px;letter-spacing:-.01em}
+h2 .hash{color:var(--green);font-weight:400}
+.lede{color:var(--dim);margin-bottom:28px;max-width:62ch}
+.cmd{color:var(--dim);margin:0 0 14px;white-space:pre-wrap}
+.cmd .p{color:var(--green)}
+.cmd .c{color:var(--bright)}
+.cmt{color:var(--faint)}
+.g{color:var(--green)} .a{color:var(--amber)} .d{color:var(--dim)} .f{color:var(--faint)}
+
+/* about */
+#about{padding-top:0}
+.whoami{min-height:3.4em}
+.caret{display:inline-block;width:.6em;height:1.15em;background:var(--green);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.out{transition:opacity .35s}
+.pending .out{opacity:0}
+.name{font-size:15px;color:var(--amber);margin-bottom:10px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.25;font-weight:700;color:var(--bright);letter-spacing:-.02em;max-width:24ch;margin-bottom:22px}
+h1 u{text-decoration:none;color:var(--green)}
+.prose p{max-width:66ch;margin-bottom:14px}
+.prose strong{color:var(--bright);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 38px}
+.btn{display:inline-flex;gap:8px;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--panel2);padding:9px 16px;border-radius:5px;color:var(--bright);font-size:14.5px;transition:border-color .15s,color .15s}
+.btn span{color:var(--faint)}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{border-color:var(--green);color:#071a0b;background:var(--green);font-weight:500}
+.btn.primary span{color:#1f5a2a}
+.btn.primary:hover{background:#9af0a2;color:#071a0b}
+.now{list-style:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px 20px}
+.now li{display:grid;grid-template-columns:22px 1fr;padding:5px 0;max-width:72ch}
+.now li::before{content:">";color:var(--green)}
+.now li.open b{color:var(--amber);font-weight:500}
+
+/* git log */
+.commit{position:relative;padding:0 0 34px 28px;border-left:1px solid var(--line);margin-left:6px}
+.commit:last-child{padding-bottom:0}
+.commit::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
+.commit.head::before{border-color:var(--green);background:var(--green)}
+.commit .top{font-size:14px;color:var(--dim)}
+.commit .top .ref{color:var(--amber)}
+.commit .top .ref.h{color:var(--green)}
+.commit h3{font-size:18px;color:var(--bright);font-weight:700;margin:4px 0 0}
+.commit .role{color:var(--dim);font-size:14.5px;margin-bottom:12px}
+.commit p{max-width:68ch;margin-bottom:10px}
+.commit .stack{font-size:13.5px;color:var(--dim);margin-top:6px}
+.commit .stack b{color:var(--green);font-weight:400}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:46px}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column}
+.card .hd{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.card .hd .st{color:var(--green);white-space:nowrap}
+.card .bd{padding:16px 16px 18px;flex:1}
+.card h3{font-size:16.5px;color:var(--bright);margin-bottom:8px;line-height:1.4}
+.card p{font-size:14.5px;line-height:1.65}
+.card .metric{border-top:1px dashed var(--line);padding:10px 16px;font-size:14px;color:var(--dim)}
+.card .metric b{color:var(--amber);font-weight:700;font-size:16px}
+
+/* ls */
+.ls{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px 0 8px;overflow:hidden}
+.ls .total{padding:0 18px 6px;color:var(--faint);font-size:14px}
+.ls .row{display:grid;grid-template-columns:118px 52px 250px 1fr;gap:16px;padding:9px 18px;align-items:baseline;text-decoration:none;color:var(--text);border-top:1px solid #1c1c1c}
+.ls a.row:hover{background:#1b1b1b}
+.ls a.row:hover .n{color:var(--green)}
+.ls .perm{color:var(--faint);font-size:13.5px}
+.ls .y{color:var(--dim);font-size:14px}
+.ls .n{color:var(--bright);font-weight:500}
+.ls .n .gh{color:var(--green);font-weight:400;font-size:13px;margin-left:6px}
+.ls .desc{font-size:14.5px}
+.ls .desc .t{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+
+/* incident */
+.inc{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.inc .hd{padding:14px 20px;border-bottom:1px solid var(--line)}
+.inc .hd .lbl{font-size:13px;color:var(--amber);letter-spacing:.06em}
+.inc .hd h3{font-size:19px;color:var(--bright);margin-top:2px}
+.log{list-style:none;padding:14px 20px}
+.log li{display:grid;grid-template-columns:62px 64px 1fr;gap:12px;padding:5px 0;font-size:14.5px}
+.log .t{color:var(--faint)}
+.lv{font-size:12.5px;font-weight:700;letter-spacing:.04em;padding-top:2px}
+.lv.warn{color:var(--amber)} .lv.info{color:var(--dim)} .lv.fix{color:var(--green)} .lv.root{color:#ff7b72}
+.inc .story{padding:16px 20px 6px;border-top:1px solid var(--line)}
+.inc .lesson{margin:0 20px 18px;padding:12px 16px;border-left:2px solid var(--green);background:#0f1a11;color:var(--bright)}
+
+/* pom */
+.code{font-variant-ligatures:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px 0;overflow-x:auto;font-size:14.5px;line-height:1.75}
+.code .ln{display:grid;grid-template-columns:44px 1fr;white-space:pre}
+.code .ln::before{content:attr(data-n);color:#3d3d3d;text-align:right;padding-right:16px;user-select:none}
+.tg{color:#8a8a8a} .tn{color:var(--green)} .tv{color:var(--bright)} .tc{color:var(--faint);font-style:italic} .tx{color:var(--amber)}
+
+/* contact */
+.term{border:1px solid var(--line);border-radius:6px;background:#0a0a0a;padding:20px 22px}
+.term .ask{font-size:17px;color:var(--bright);margin:6px 0 18px;max-width:52ch}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;margin-bottom:22px}
+.kv dt{color:var(--dim)}
+.kv dd a{color:var(--bright);text-decoration:underline;text-decoration-color:#444;text-underline-offset:3px}
+.kv dd a:hover{color:var(--green);text-decoration-color:var(--green)}
+.kv dd.big a{font-size:18px;color:var(--green);text-decoration-color:#2c5a33}
+
+/* status bar */
+.status{position:sticky;bottom:0;z-index:20;display:flex;gap:18px;align-items:center;height:28px;padding:0 14px;background:#101010;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.status .g{display:inline-flex;gap:6px;align-items:center}
+.status .r{margin-left:auto;display:flex;gap:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+/* responsive */
+@media (max-width:1020px){
+  .svc{grid-template-columns:1fr}
+  .ls .row{grid-template-columns:52px 200px 1fr}
+  .ls .perm{display:none}
+}
+@media (max-width:820px){
+  .body{flex-direction:column}
+  .side{width:auto;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:40px;z-index:15}
+  .side .in{position:static;padding:0;max-height:none;overflow:visible}
+  .side h6,.side .reach{display:none}
+  .tree{display:flex;overflow-x:auto;scrollbar-width:none}
+  .tree::-webkit-scrollbar{display:none}
+  .tree a,.tree a.sub{padding:10px 14px;border-left:0;border-bottom:2px solid transparent;white-space:nowrap;font-size:13.5px}
+  .tree a.on{border-bottom-color:var(--green)}
+  .tree a.sub{display:none}
+  html{scroll-padding-top:96px}
+  .file{padding:0 20px 44px}
+  .tab{margin:0 -20px 26px;padding:0 20px}
+  .ls .row{grid-template-columns:1fr;gap:2px}
+  .ls .y{order:-1}
+  .log li{grid-template-columns:52px 1fr;gap:4px 10px}
+  .log li .lv{grid-column:2}
+  .log li .m{grid-column:1 / -1;padding-left:62px}
+  .log li .t{grid-row:1}
+  .status .hide{display:none}
+  .code{font-size:13.5px}
+  .code .ln{white-space:pre-wrap;grid-template-columns:34px 1fr}
+  .code .ln>span{padding-left:4ch;text-indent:-4ch;overflow-wrap:anywhere}
+}
+@media (max-width:480px){
+  body{font-size:15px}
+  .chrome .path .long{display:none}
+  .kv{grid-template-columns:1fr;gap:0}
+  .kv dd{margin-bottom:10px}
+  .log li .m{padding-left:0}
+  .commit{padding-left:20px}
+  .btn{padding:9px 13px}
+}
+
+/* skills tree */
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--dim);margin:6px 0 18px}
+.legend .u{margin-left:6px}
+.legend .u:first-child{margin-left:0}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px 12px;transition:border-color .2s}
+.grp:hover{border-color:#3a3a3a}
+.grp .gh{color:var(--bright);font-weight:500;margin-bottom:6px}
+.grp .ct{color:var(--faint);font-size:12px;font-weight:400;margin-left:4px}
+.grp ul{list-style:none}
+.grp li{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:14.5px}
+.grp .br{color:var(--faint);flex:none}
+.grp .nm{flex:1;color:var(--text)}
+.grp li:hover .nm{color:var(--green)}
+.grp .us{display:flex;gap:4px;flex:none}
+.u{font-size:11px;line-height:1;padding:3px 6px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+.u.apa{color:var(--green);border-color:rgba(126,231,135,.35)}
+.u.bank{color:var(--amber);border-color:rgba(227,179,65,.35)}
+.u.uni{color:#9aa4b2;border-color:#333}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .caret{animation:none}
+  .out{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="chrome">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="path">mohammed@ramallah: <b>~/portfolio</b><span class="long"> — zsh</span></div>
+    <a class="cv" href="Mohammed_Tahayna_CV.pdf" target="_blank" rel="noopener">cv.pdf</a>
+  </div>
+
+  <div class="body">
+    <aside class="side">
+      <div class="in">
+        <h6>Explorer</h6>
+        <nav class="tree" id="tree">
+          <a href="#about"><span class="ic">#</span>about.md</a>
+          <a href="#work" class="dir"><span class="ic">▸</span>work/</a>
+          <a href="#projects" class="dir"><span class="ic">▸</span>projects/</a>
+          <a href="#skills" class="dir"><span class="ic">▸</span>skills/</a>
+          <a href="#contact"><span class="ic">$</span>contact.sh</a>
+        </nav>
+        <div class="reach">
+          <a href="mailto:mo.tahayna@gmail.com"><span>@ </span>mo.tahayna@gmail.com</a>
+          <a href="https://www.linkedin.com/in/mohammed-tahaynah/" target="_blank" rel="noopener"><span>in </span>LinkedIn</a>
+          <a href="https://github.com/SMIL3Cr4Ck3R" target="_blank" rel="noopener"><span>gh </span>GitHub</a>
+          <a href="Mohammed_Tahayna_CV.pdf" target="_blank" rel="noopener"><span>cv </span>Download CV</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- about.md -->
+      <section class="file" id="about">
+        <div class="tab"><b>about.md</b><span class="meta">Ramallah · Amman · hybrid &amp; remote</span></div>
+        <div class="whoami pending" id="whoami">
+          <p class="cmd"><span class="p">$ </span><span class="c" id="typed">whoami</span><span class="caret" id="caret"></span></p>
+          <div class="out">
+            <p class="name">Mohammed Tahayna — software engineer</p>
+          </div>
+        </div>
+        <h1>I build the parts of software <u>nobody notices</u> — until they break.</h1>
+        <div class="prose">
+          <p>Most of my work is in the quiet layers underneath a product: who is allowed to see what, how customer data moves between systems, and making sure a job that runs at 3am runs <strong>exactly once</strong>.</p>
+          <p>These days that means Java and Spring Boot on the backend, Angular on the front, for the <strong>American Psychological Association</strong> and <strong>Arab Bank</strong>.</p>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="mailto:mo.tahayna@gmail.com"><span>@</span>Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohammed-tahaynah/" target="_blank" rel="noopener"><span>in</span>LinkedIn</a>
+          <a class="btn" href="https://github.com/SMIL3Cr4Ck3R" target="_blank" rel="noopener"><span>gh</span>GitHub</a>
+          <a class="btn" href="Mohammed_Tahayna_CV.pdf" target="_blank" rel="noopener"><span>↓</span>CV (PDF)</a>
+        </div>
+        <p class="cmd"><span class="p">$ </span><span class="c">cat now.txt</span></p>
+        <ul class="now">
+          <li>Upgrading APA's admin platform and tightening who can do what in it, page by page and endpoint by endpoint.</li>
+          <li>Moving Arab Bank's customer data off a decades-old AS/400 and into a single source of truth.</li>
+          <li>Leading a small group of engineers: planning work, reviewing code, arguing about naming.</li>
+          <li class="open"><span><b>Open to freelance backend work</b> and interesting conversations.</span></li>
+        </ul>
+      </section>
+
+      <!-- work -->
+      <section class="file" id="work">
+        <div class="tab"><b>work/</b><span class="meta">git log --career</span></div>
+        <h2><span class="hash">## </span>Where I've worked</h2>
+        <p class="lede">Newest first. Two jobs at once right now — one in identity, one in banking data.</p>
+
+        <div class="commit head">
+          <div class="top"><span class="ref h">(HEAD)</span> 2026 — now · Remote</div>
+          <h3>American Psychological Association</h3>
+          <div class="role">Full-stack engineer · Identity &amp; E-Commerce</div>
+          <p>I work on the platform behind APA memberships, institutional access, orders and promotions. I moved the admin app to Angular 22 across 112 components without users noticing a thing, which is the whole point. I also rebuilt its access control, so every page, button and API call checks the right role.</p>
+          <p>I also wire customer-journey events into the AWS analytics pipeline, and I'm the one who goes hunting when production data looks slightly wrong.</p>
+          <div class="stack"><b>stack:</b> Angular · TypeScript · Java 25 · Spring Boot 4 · Spring Security · OAuth2/OIDC · AWS</div>
+        </div>
+
+        <div class="commit head">
+          <div class="top"><span class="ref h">(HEAD)</span> 2026 — now · Amman</div>
+          <h3>Arab Bank · ACSS</h3>
+          <div class="role">Backend engineer · Master Data Management</div>
+          <p>The bank's customer data used to live on an AS/400. I've written more than 30 of the roughly 100 microservices that replace it, about a third of the platform. I also wrote the jobs that clean up the data problems we inherited.</p>
+          <p>Right now we're folding MDM into the bank's wider platform of around 5,000 services. I added Grafana monitoring and automated tests for our services along the way, and I lead a few of the engineers on the team.</p>
+          <div class="stack"><b>stack:</b> Java · Spring Boot 3 · Oracle 19c · Kafka · IBM MQ · Kubernetes · Grafana</div>
+        </div>
+
+        <div class="commit">
+          <div class="top"><span class="ref">2024 — 2026</span> · Amman</div>
+          <h3>Ainnovate · for Arab Bank</h3>
+          <div class="role">Backend engineer</div>
+          <p>This is where I learned to work on banking systems. I migrated legacy services into Spring Boot without breaking the business rules nobody had written down. I built audit logging that every service API now goes through, and I connected services to external banking systems with Kafka and IBM MQ.</p>
+          <p>The highlight was reworking the data model across three Oracle databases, which made processing <strong class="a">more than 70% faster</strong>.</p>
+          <div class="stack"><b>stack:</b> Java · Spring Boot · Oracle · Kafka · IBM MQ · JMS</div>
+        </div>
+
+        <div class="commit">
+          <div class="top"><span class="ref">2019 — 2024</span> · Birzeit</div>
+          <h3>Birzeit University</h3>
+          <div class="role">B.Sc. Computer Science</div>
+          <p>Android apps, a multithreaded LAN messenger, a dealership system, and a blockchain graduation project called PalKoin. Freelancing on the side taught me the rest.</p>
+        </div>
+      </section>
+
+      <!-- projects -->
+      <section class="file" id="projects">
+        <div class="tab"><b>projects/</b><span class="meta">kubectl get services</span></div>
+        <h2><span class="hash">## </span>Things I've built at work</h2>
+        <p class="lede">Internal tools and services, so no public repos — here's what each one does and the number I'm proudest of.</p>
+
+        <div class="svc">
+          <article class="card">
+            <div class="hd"><span>arab-bank / data</span><span class="st">● shipped</span></div>
+            <div class="bd">
+              <h3>Customer Data Reconciliation Service</h3>
+              <p>The same customer, stored three slightly different ways in three databases. I built parallel matchers that line the records up, flag every mismatch for audit and reconcile most of them on their own.</p>
+            </div>
+            <div class="metric"><b>99%</b> reconciled automatically</div>
+          </article>
+          <article class="card">
+            <div class="hd"><span>apa / security</span><span class="st">● shipped</span></div>
+            <div class="bd">
+              <h3>Entitlement-Based Access Model</h3>
+              <p>I mapped every admin page, action and endpoint to the roles allowed to use it. Then I tested every role against every endpoint.</p>
+            </div>
+            <div class="metric"><b>2,380</b> role checks · <b class="g">0</b> failures</div>
+          </article>
+          <article class="card">
+            <div class="hd"><span>arab-bank / internal-tool</span><span class="st">● shipped</span></div>
+            <div class="bd">
+              <h3>Service Dependency Map</h3>
+              <p>Nobody could say what would break if you changed one service. So I built a dashboard that maps every service, API, database table, Kafka topic and integration, so you can see the impact of a change before you make it.</p>
+            </div>
+            <div class="metric"><b>50+</b> services mapped</div>
+          </article>
+          <article class="card">
+            <div class="hd"><span>arab-bank / performance</span><span class="st">● shipped</span></div>
+            <div class="bd">
+              <h3>MDM Load-Testing Tool</h3>
+              <p>A high-concurrency tester that reports latency for each service. It means we find the slow ones before customers do.</p>
+            </div>
+            <div class="metric"><b>30+</b> APIs under load</div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- skills -->
+      <section class="file" id="skills">
+        <div class="tab"><b>skills/</b><span class="meta">tree</span></div>
+        <h2><span class="hash">## </span>What I work with</h2>
+        <p class="lede">Grouped by area. The tag on each one says where I've used it for real.</p>
+        <p class="cmd"><span class="p">$ </span><span class="c">tree ~/skills</span></p>
+        <div class="legend"><span class="u apa">apa</span> APA · Identity &amp; E-Commerce <span class="u bank">bank</span> Arab Bank · MDM <span class="u uni">ainnovate</span> Ainnovate</div>
+        <div class="sk">
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> backend/ <span class="ct">6</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">Java 17 → 25</span><span class="us"><span class="u apa">apa</span><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Spring Boot 3 / 4</span><span class="us"><span class="u apa">apa</span><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Spring Security</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">JPA / Hibernate</span><span class="us"><span class="u apa">apa</span><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">REST &amp; microservices</span><span class="us"><span class="u apa">apa</span><span class="u bank">bank</span></span></li>
+              <li><span class="br">└──</span><span class="nm">Node.js / Express</span><span class="us"><span class="u uni">ainnovate</span></span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> frontend/ <span class="ct">4</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">Angular</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">TypeScript</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Next.js</span><span class="us"><span class="u uni">ainnovate</span></span></li>
+              <li><span class="br">└──</span><span class="nm">HTML / CSS</span><span class="us"><span class="u uni">ainnovate</span></span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> data/ <span class="ct">3</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">Oracle 19c / SQL</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">MongoDB</span><span class="us"><span class="u uni">ainnovate</span></span></li>
+              <li><span class="br">└──</span><span class="nm">SQL Server</span><span class="us"><span class="u uni">ainnovate</span></span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> messaging/ <span class="ct">3</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">Kafka</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">IBM MQ</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">└──</span><span class="nm">JMS</span><span class="us"><span class="u bank">bank</span></span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> cloud-devops/ <span class="ct">6</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">AWS · Lambda · API Gateway</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Docker</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Kubernetes</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">├──</span><span class="nm">Jenkins</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">GitLab CI/CD</span><span class="us"><span class="u bank">bank</span></span></li>
+              <li><span class="br">└──</span><span class="nm">Grafana</span><span class="us"><span class="u bank">bank</span></span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <div class="gh"><span class="g">▾</span> security/ <span class="ct">3</span></div>
+            <ul>
+              <li><span class="br">├──</span><span class="nm">OAuth2 / OIDC</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">├──</span><span class="nm">SSO</span><span class="us"><span class="u apa">apa</span></span></li>
+              <li><span class="br">└──</span><span class="nm">Role-based access control</span><span class="us"><span class="u apa">apa</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- contact -->
+      <section class="file" id="contact">
+        <div class="tab"><b>contact.sh</b><span class="meta">chmod +x</span></div>
+        <h2><span class="hash">## </span>Say hi</h2>
+        <p class="cmd" style="margin-top:18px"><span class="p">$ </span><span class="c">./contact.sh</span></p>
+        <div class="term">
+          <p class="ask">Got a backend problem, a role, or just a question? Write to me. I read everything.</p>
+          <dl class="kv">
+            <dt>email</dt><dd class="big"><a href="mailto:mo.tahayna@gmail.com">mo.tahayna@gmail.com</a></dd>
+            <dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/mohammed-tahaynah/" target="_blank" rel="noopener">linkedin.com/in/mohammed-tahaynah</a></dd>
+            <dt>github</dt><dd><a href="https://github.com/SMIL3Cr4Ck3R" target="_blank" rel="noopener">github.com/SMIL3Cr4Ck3R</a></dd>
+            <dt>cv</dt><dd><a href="Mohammed_Tahayna_CV.pdf" target="_blank" rel="noopener">Mohammed_Tahayna_CV.pdf</a></dd>
+          </dl>
+          <p class="d"><span class="g">✓</span> exit 0 · <span class="f">© <span id="yr">2026</span> Mohammed Tahayna · hand-built, hosted on GitHub Pages</span></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="status">
+    <span class="g"><span class="dot"></span>open to work</span>
+    <span class="hide">main</span>
+    <span class="hide">UTF-8</span>
+    <span class="r"><span>Ramallah <b id="clock" style="color:var(--text);font-weight:500">--:--</b></span><span class="hide" id="pos">about.md</span></span>
+  </div>
+</div>
+
+<script>
+(function(){
+  // clock
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Hebron',hour:'2-digit',minute:'2-digit'})}catch(e){}}
+  tick();setInterval(tick,15000);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // whoami typing (<1.5s, skippable, off for reduced motion)
+  var box=document.getElementById('whoami'),typed=document.getElementById('typed'),full='whoami';
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false,timer;
+  function finish(){if(done)return;done=true;clearTimeout(timer);typed.textContent=full;box.classList.remove('pending');document.documentElement.setAttribute('data-typed','1');}
+  if(reduce){finish();}
+  else{
+    typed.textContent='';var i=0;
+    (function step(){if(done)return;i++;typed.textContent=full.slice(0,i);if(i<full.length)timer=setTimeout(step,85);else timer=setTimeout(finish,250);})();
+    ['keydown','pointerdown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,finish,{once:true,passive:true})});
+  }
+
+  // active file in tree
+  var links=[].slice.call(document.querySelectorAll('#tree a')),pos=document.getElementById('pos');
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var id=e.target.id;links.forEach(function(a){a.classList.remove('on')});
+          var a=map[id];if(a){a.classList.add('on');pos.textContent=a.lastChild.textContent;
+            if(a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-20}}
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    ['about','work','projects','skills','contact'].forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
+</script>
+</body>
+</html>
